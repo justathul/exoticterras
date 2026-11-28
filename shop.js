@@ -190,6 +190,25 @@
     });
   }
 
+  // "Order" links beside each variety: add that variety to the cart and go to checkout
+  function varietyLinks() {
+    document.querySelectorAll("a[data-buy]").forEach(function (a) {
+      var id = a.getAttribute("data-buy"), p = P[id];
+      if (!p) return;
+      if (!canBuy(p)) { a.textContent = "Sold out, ask us"; return; }
+      a.textContent = "Buy now";
+      a.href = "/checkout/";
+      a.removeAttribute("target");
+      a.setAttribute("aria-label", "Buy now: " + p.name);
+      a.addEventListener("click", function (e) {
+        e.stopPropagation(); // not a WhatsApp tap any more
+        var cart = read("et-cart", {});
+        cart[id] = Math.max(cart[id] || 0, minOf(p));
+        write("et-cart", cart);
+      });
+    });
+  }
+
   var CSS = [
     ".sh-buy{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}",
     ".sh-buy button,.sh-card button,.sh-card .sh-add,.sh-pick select{font:inherit;cursor:pointer}",
@@ -225,6 +244,7 @@
     if (nav) nav.appendChild(headLink);
     productControls();
     cardControls();
+    varietyLinks();
     refresh();
     addEventListener("pageshow", refresh);
     addEventListener("storage", refresh);
