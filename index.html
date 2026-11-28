@@ -1298,7 +1298,7 @@ const tint=a=>a.tint||a.b||a.c;
    (e.g. images/po.jpg for Powder Orange). Or set photo:"images/any-name.jpg" on a product.
    If a photo is missing, the drawing shows instead. */
 const photoOf=p=>p.photo||`images/${p.id}.jpg`;
-const img=p=>p.photo?`<img src="${photoOf(p)}" alt="${p.name}" loading="lazy">`:"";
+const img=p=>{const src=p.photo||(p.variantOf&&byId(p.variantOf).photo);return src?`<img src="${src}" alt="${p.name}" loading="lazy">`:"";};
 document.addEventListener("error",e=>{if(e.target.tagName==="IMG")e.target.remove();},true);
 
 /* ===== brand terrarium with crawling isopods ===== */
@@ -1426,10 +1426,10 @@ function renderTCards(){const t=document.getElementById("tcards");if(t)t.innerHT
 
 function addToCart(id){const mn=byId(id).min||1;cart[id]=Math.max((cart[id]||0)+1,mn);save();renderCart();flyToCart();toast(`Added ${byId(id).name}`);}
 document.getElementById("tcards").addEventListener("click",e=>{
-  const a=e.target.closest(".add"); if(a&&!a.disabled){addToCart(a.dataset.id);}
+  const a=e.target.closest(".add[data-id]"); if(a&&!a.disabled){addToCart(a.dataset.id);}
 });
 document.getElementById("grid").addEventListener("click",e=>{
-  const a=e.target.closest(".add"); if(a&&!a.disabled){addToCart(a.dataset.id);return;}
+  const a=e.target.closest(".add[data-id]"); if(a&&!a.disabled){addToCart(a.dataset.id);return;}
   const q=e.target.closest("[data-qv]"); if(q) openQV(q.dataset.qv);
 });
 
@@ -1855,17 +1855,18 @@ function cartSuggest(ids){
 }
 function renderCart(){
   const ids=Object.keys(cart).filter(id=>cart[id]>0&&byId(id)&&!isEnq(byId(id)));
-  const count=ids.reduce((s,id)=>s+cart[id],0);
-  const total=ids.reduce((s,id)=>s+lineTotal(id,cart[id]),0);
+  const live=ids.filter(id=>byId(id).stock!=="out");
+  const count=live.reduce((s,id)=>s+cart[id],0);
+  const total=live.reduce((s,id)=>s+lineTotal(id,cart[id]),0);
   document.getElementById("count").textContent=count;
   document.getElementById("sub").textContent=rupee(total);
   document.getElementById("lines").innerHTML=ids.length?ids.map(id=>{const p=byId(id);return `<div class="ln">
       <span class="th" style="--tint:${tint(p.art)}">${art(p.art)}${img(p)}</span>
       <div><div class="nm">${p.name}</div><div class="u">${p.unit}</div>
         <div class="qty"><button data-d="-1" data-id="${id}" aria-label="Remove one ${p.name}">−</button><span>${cart[id]}</span><button data-d="1" data-id="${id}" aria-label="Add one ${p.name}">+</button></div></div>
-      <div class="r"><b>${rupee(lineTotal(id,cart[id]))}</b>${isBulk(id,cart[id])?'<span class="bulk">10% bulk off</span>':""}<button type="button" class="rm" data-rm="${id}" aria-label="Remove ${p.name} from cart">Remove</button></div>
+      <div class="r">${p.stock==="out"?'<span class="st out">Sold out, not counted</span>':`<b>${rupee(lineTotal(id,cart[id]))}</b>${isBulk(id,cart[id])?'<span class="bulk">10% bulk off</span>':""}`}<button type="button" class="rm" data-rm="${id}" aria-label="Remove ${p.name} from cart">Remove</button></div>
     </div>`}).join("")+cartSuggest(ids):`<p class="empty" style="margin-top:16px">Your cart is empty. Add a culture from the shop to start an order.</p>`;
-  document.getElementById("wa").setAttribute("aria-disabled",ids.length?"false":"true");
+  document.getElementById("wa").setAttribute("aria-disabled",live.length?"false":"true");
   updateBar(count,total);renderUPI(total);
 }
 document.getElementById("lines").addEventListener("click",e=>{

@@ -65,7 +65,7 @@
     var cart = read("et-cart", {}), count = 0, total = 0;
     Object.keys(cart).forEach(function (id) {
       var p = P[id], q = cart[id];
-      if (!p || p.enquiry || !(q > 0)) return;
+      if (!p || p.enquiry || p.stock === "out" || !(q > 0)) return;
       var line = p.price * q;
       if (p.cat === "iso" && !p.acc && q >= BULK.min) line = Math.round(line * (1 - BULK.off));
       count += q; total += line;
