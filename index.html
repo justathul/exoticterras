@@ -1871,6 +1871,7 @@ function renderCart(){
 document.getElementById("lines").addEventListener("click",e=>{
   const x=e.target.closest("button[data-rm]");
   if(x){delete cart[x.dataset.rm];save();renderCart();toast(`Removed ${byId(x.dataset.rm).name}`);return;}
+  const add=e.target.closest(".add[data-id]"); if(add){addToCart(add.dataset.id);return;} // "+ Add" in the suggestions
   const b=e.target.closest("button[data-d]"); if(!b) return;
   const id=b.dataset.id; cart[id]=Math.max(0,(cart[id]||0)+Number(b.dataset.d));
   if(!cart[id]||cart[id]<(byId(id).min||1)) delete cart[id]; save(); renderCart();
