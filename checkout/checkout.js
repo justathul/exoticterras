@@ -170,7 +170,7 @@
       "\nAddress: " + value("street") + ", " + value("city") + ", " + value("state") + " - " + value("pin") +
       (value("note") ? "\nNote: " + value("note") : "");
     var no = orderNumber(order);
-    var msg = "Hi Exotic Terras, I’d like to order:\nOrder no: " + no + "\n" + order;
+    var msg = "Hi ExoticTerras, I’d like to order:\nOrder no: " + no + "\n" + order;
     remember();
     showNumber(no);
     // opened from script, not a link, so click tracking never sees the address in a URL
