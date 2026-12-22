@@ -1768,7 +1768,7 @@ function renderDetail(id){
           ${isEnq(p)?enquireBtn(p,"dadd"):`<div class="qty big"><button data-dq="-1" aria-label="Fewer">−</button><span id="dq">${p.min||1}</span><button data-dq="1" aria-label="More">+</button></div>
           ${sel.stock==="out"?notifyBtn(sel,"dadd"):`<button class="add dadd" data-dadd="${sel.id}">Add to cart</button>`}`}
         </div>
-        <a class="dask" href="${ask}" target="_blank" rel="noopener">Ask us about ${p.name} on WhatsApp</a>
+        <a class="dask" href="${ask}" target="_blank" rel="noopener">Ask us about ${p.name} on WhatsApp</a><p class="tnc" style="font-size:.88rem;margin:8px 0">By ordering you agree to our <a href="/terms/" style="color:var(--teal)">Terms &amp; Conditions</a>.</p>
         ${pinForm()}
         <div class="facts">${facts.map(([k,val])=>`<div><span>${k}</span><b>${val}</b></div>`).join("")}</div>
         ${sizeViewer(p)}
@@ -1854,7 +1854,7 @@ function openQV(id){
       <div class="sci">${p.sci}</div>
       <p class="desc">${p.desc}</p>
       ${specs}
-      <div class="cfoot"><span class="price">${priceOf(p)}</span>${isEnq(p)?enquireBtn(p):`<button class="add" data-add="${p.id}" ${p.stock==="out"?"disabled":""}>${p.stock==="out"?"Sold out":"+ Add to cart"}</button>`}</div>
+      <div class="cfoot"><span class="price">${priceOf(p)}</span>${isEnq(p)?enquireBtn(p):`<button class="add" data-add="${p.id}" ${p.stock==="out"?"disabled":""}>${p.stock==="out"?"Sold out":"+ Add to cart"}</button>`}</div><p class="tnc" style="font-size:.88rem;margin:10px 0 0">By ordering you agree to our <a href="/terms/" style="color:var(--teal)">Terms &amp; Conditions</a>.</p>
     </div></div>`;
   dlg.showModal();
 }
