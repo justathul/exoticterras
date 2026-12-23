@@ -759,6 +759,7 @@ main>section+section{border-top:1px solid rgba(255,255,255,.035)}
 .facts div,.glance div{border-radius:16px}
 .dside{border-radius:24px}
 /* dialogs, toast, footer */
+footer .fabout{flex-basis:100%;text-align:center}footer .fabout h2{margin:0 0 10px;font-size:1.15rem;color:var(--ink)}footer .fabout p{margin:0 auto 10px;max-width:75ch}footer .fabout a{color:var(--teal)}
 dialog{border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .toast{background:var(--gold);color:#1B1200;border-radius:999px;font-weight:700}
 footer{border-top:1px solid rgba(231,196,107,.14);background:linear-gradient(180deg,transparent,rgba(0,0,0,.25))}
@@ -867,7 +868,7 @@ footer .fcols a{display:flex;align-items:center;min-height:38px;color:var(--mute
 footer .fcols a[hidden]{display:none}
 footer .fcols a:hover{color:var(--ink);text-decoration:underline}
 @media (max-width:600px){footer .fcols{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}footer .fcols a{min-height:44px;font-size:.88rem}}
-.seoband{padding:28px 0 36px}.seoband .seo-intro{margin:0 auto;font-size:.92rem;text-align:center}
+
 /* ===== seven categories ===== */
 .cats .catrow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;overflow:visible}
 .cats .catrow .cat{width:auto;min-width:0;justify-content:flex-start}
@@ -1117,17 +1118,18 @@ footer .fcols a:hover{color:var(--ink);text-decoration:underline}
 
   <section id="detail" class="detail" aria-live="polite"></section>
 
-  <section class="seoband" aria-label="About our shop">
-    <div class="wrap"><div class="seo-intro"><h2>Captive-bred isopods, springtails and terrariums from Kerala</h2><p>ExoticTerras breeds <a href="/isopods/">live isopods</a> such as Powder Orange, Dairy Cow, Zebra and Sevilla, <a href="/springtails/temperate-white-springtails/">springtail cultures</a> including <a href="/springtails/terrarium-white-springtails/">Terrarium White Springtails</a> and plants for bioactive setups, and builds <a href="/terrariums/">made-to-order terrariums</a>. We ship across India with careful packing and 1-day delivery in Kerala. New to the hobby? Read how to <a href="/guides/buy-isopods-in-kerala/">buy isopods in Kerala</a>, our <a href="/guides/isopod-price-list-india/">isopod price list</a> or the <a href="/guides/best-isopods-for-bioactive-terrariums/">best isopods for a bioactive terrarium</a>.</p></div></div>
-  </section>
 </main>
 
 <footer>
   <div class="wrap flogo"><img src="/images/logo.webp" alt="ExoticTerras" width="150" height="150" loading="lazy"></div>
   <div class="wrap">
-    <span>© ExoticTerras, Kerala</span>
-    <span>Captive-bred only. We never ship wild-collected animals.</span>
-    <span class="legalnote">Captive-bred hobby invertebrates only. No species protected under the Wildlife (Protection) Act, 1972 or CITES. Not for release into the wild. <a href="#legal">Responsible keeping &amp; legal disclaimer</a></span>
+    <div class="fabout">
+      <h2>Captive-bred isopods, springtails and terrariums from Kerala</h2>
+      <p>ExoticTerras breeds <a href="/isopods/">live isopods</a> such as Powder Orange, Dairy Cow, Zebra and Sevilla, <a href="/springtails/temperate-white-springtails/">springtail cultures</a> including <a href="/springtails/terrarium-white-springtails/">Terrarium White Springtails</a>, and plants for bioactive setups. We also build <a href="/terrariums/">made-to-order terrariums</a>. We ship across India with careful packing, with 1-day delivery in Kerala.</p>
+      <p>New to the hobby? Read how to <a href="/guides/buy-isopods-in-kerala/">buy isopods in Kerala</a>, our <a href="/guides/isopod-price-list-india/">isopod price list</a> or the <a href="/guides/best-isopods-for-bioactive-terrariums/">best isopods for a bioactive terrarium</a>.</p>
+      <p>All our animals are captive-bred hobby invertebrates, never wild-collected. We sell no species protected under the Wildlife (Protection) Act, 1972 or CITES. Not for release into the wild. <a href="#legal">Responsible keeping &amp; legal disclaimer</a></p>
+      <p>© ExoticTerras, Kerala</p>
+    </div>
     <nav class="fcols" aria-label="Footer">
       <div><h3>Shop</h3><a href="/isopods/">All isopods</a><a href="/springtails/temperate-white-springtails/">Springtails</a><a href="/springtails/terrarium-white-springtails/">Terrarium White Springtails</a><a href="/terrariums/">Terrariums &amp; Accessories</a><a href="/packs/beginner-isopod-pack/">Beginner isopod pack</a><a href="/plants/">Terrarium plants</a><a href="/isopod-accessories/">Isopod accessories</a></div>
       <div><h3>Guides</h3><a href="/guides/buy-isopods-in-kerala/">Buy isopods in Kerala</a><a href="/guides/isopod-price-list-india/">Isopod price list</a><a href="/guides/best-isopods-for-bioactive-terrariums/">Best bioactive isopods</a><a href="/guides/how-to-build-a-bioactive-terrarium/">Build a bioactive terrarium</a><a href="/guides/terrarium-plants-for-beginners-india/">Terrarium plants</a><a href="/guides/isopod-enclosure-setup/">Enclosure setup</a></div>
