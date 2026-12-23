@@ -1044,7 +1044,7 @@ footer .fcols a:hover{color:var(--ink);text-decoration:underline}
       <div class="steps">
         <div class="step"><h3>Add to cart</h3><p>Pick your cultures and supplies. Tap any product picture to see care details first.</p></div>
         <div class="step"><h3>Check out</h3><p>Fill in your delivery details and send the order on WhatsApp.</p></div>
-        <div class="step"><h3>Pay by PayU link and we ship</h3><p>After we confirm the shipping cost, we send you a PayU payment link on WhatsApp. Pay by UPI, card or net banking. We deliver in 1 day anywhere in Kerala and ship fast across India, packed in insulated, ventilated boxes.</p></div>
+        <div class="step"><h3>Pay by PayU link and we ship</h3><p>Shipping is ₹85 in Kerala and ₹120 in other states, or ₹200 anywhere for orders with glass tanks, jars or bowls. We send you a PayU payment link for the total on WhatsApp. Pay by UPI, card or net banking. We deliver in 1 day anywhere in Kerala and ship fast across India, packed in insulated, ventilated boxes.</p></div>
       </div>
     </div>
   </section>
@@ -2161,7 +2161,7 @@ const GUIDES=[
 <h2>Build your own</h2>
 <p>You need drainage, soil, plants and a cleanup crew. Follow our <a href="/guides/how-to-build-a-bioactive-terrarium/">terrarium building guide</a>, pick <a href="/guides/terrarium-plants-kerala/">plants</a> and add <a href="/guides/springtails-in-kerala/">springtails</a>. In a warm, humid place, keep a closed terrarium out of direct sun, because glass heats up quickly.</p>
 <h2>Delivery</h2>
-<p>Shipping cost depends on your pin code and is confirmed before payment. If glass arrives broken, send us a photo on WhatsApp within 2 hours of delivery. See <a href="/guides/isopod-delivery-kerala/">how delivery works</a>.</p>`},
+<p>Shipping for orders with glass tanks, jars or bowls is ₹200 anywhere in India. If glass arrives broken, send us a photo on WhatsApp within 2 hours of delivery. See <a href="/guides/isopod-delivery-kerala/">how delivery works</a>.</p>`},
  {slug:"springtails-in-kerala",title:"Buy springtails in Kerala: cultures and prices",read:"3 min read",
   desc:"Live springtail cultures from a Kerala seller: Terrarium White ₹349 and Temperate White ₹299. 1-day delivery across Kerala.",
   body:`<p>Springtails are tiny cleanup animals that eat mould and decaying matter in terrariums, vivariums and isopod boxes. You can order a live culture from us with 1-day delivery across Kerala.</p>
@@ -2188,7 +2188,7 @@ const GUIDES=[
   desc:"How ExoticTerras delivers in Kerala: order on WhatsApp, pay by PayU link, 1-day delivery, what to do on arrival and what is guaranteed.",
   body:`<p>Here is what happens between choosing your isopods and settling them in, if you are ordering from anywhere in Kerala.</p>
 <h2>Ordering and payment</h2>
-<ul><li>Add items to your cart and send the order to us on WhatsApp with your address and pin code.</li><li>We confirm stock and reply with the shipping cost.</li><li>We send you a PayU payment link on WhatsApp. You can pay by UPI, card or net banking, and then we ship.</li></ul>
+<ul><li>Add items to your cart and send the order to us on WhatsApp with your address and pin code.</li><li>We confirm stock. Shipping in Kerala is ₹85, or ₹200 for orders with glass tanks, jars or bowls.</li><li>We send you a PayU payment link on WhatsApp. You can pay by UPI, card or net banking, and then we ship.</li></ul>
 <p>Orders get 5% off from ₹1,000, 10% off from ₹2,000 and 15% off from ₹5,000, applied at checkout.</p>
 <h2>Delivery time</h2>
 <p>We offer 1-day delivery across Kerala in insulated, ventilated packaging. Delivery times are estimates, and very remote pin codes may take longer. You can also arrange to pick up directly.</p>
@@ -2361,7 +2361,7 @@ calcRender();
 function renderUPI(total){const b=document.getElementById("upiBox"); if(!b) return;
   if(!UPI_ID||!total){b.innerHTML="";return;}
   const link=`upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(SHOP)}&cu=INR&tn=${encodeURIComponent(SHOP+" order")}`;
-  b.innerHTML=`<div class="upi"><p>Once we confirm the shipping cost on WhatsApp, pay with any UPI app:</p><a class="upibtn" href="${link}">Pay with UPI · GPay, PhonePe, Paytm</a><button class="upicopy" data-copy="${UPI_ID}">UPI ID: ${UPI_ID} · Copy</button></div>`;
+  b.innerHTML=`<div class="upi"><p>Once we confirm your order on WhatsApp, pay with any UPI app:</p><a class="upibtn" href="${link}">Pay with UPI · GPay, PhonePe, Paytm</a><button class="upicopy" data-copy="${UPI_ID}">UPI ID: ${UPI_ID} · Copy</button></div>`;
 }
 document.addEventListener("click",e=>{const c=e.target.closest("[data-copy]");if(!c)return;if(navigator.clipboard)navigator.clipboard.writeText(c.dataset.copy).then(()=>toast("UPI ID copied"),()=>{});});
 

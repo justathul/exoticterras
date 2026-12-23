@@ -5,7 +5,10 @@
   var BULK = { min: 20, off: 0.10 }; // keep in step with BULK in index.html
   // order discount: [minimum subtotal, percent off], largest first
   var TIERS = [[5000, 15], [2000, 10], [1000, 5]];
-  var P = {}, lines = [], total = 0, discountText = "";
+  // shipping: one charge per order; any glass container makes it the glass rate everywhere
+  var SHIP = { kerala: 85, other: 120, glass: 200 };
+  var GLASS = ["bowl", "ncjar", "hut", "btank", "geo", "mini"];
+  var P = {}, lines = [], total = 0, ship = 0, discountText = "", hasGlass = false;
   var $ = function (id) { return document.getElementById(id); };
   var form = $("co");
   var FIELDS = ["name", "phone", "street", "city", "state", "pin", "note", "courier"];
@@ -48,6 +51,7 @@
   function render() {
     var cart = read("localStorage", "et-cart", {}), skipped = [], subtotal = 0, discount = 0;
     lines = [];
+    hasGlass = false;
     $("items").textContent = "";
     Object.keys(cart).forEach(function (id) {
       var p = P[id], q = cart[id];
@@ -56,6 +60,7 @@
       var full = p.price * q, off = 0;
       if (p.cat === "iso" && !p.acc && q >= BULK.min) off = full - Math.round(full * (1 - BULK.off));
       subtotal += full; discount += off;
+      if (GLASS.indexOf(id) > -1) hasGlass = true;
       lines.push("• " + p.name + " (" + p.unit + ") × " + q + " = " + rupee(full));
       var li = el("li"), img = el("img"), info = el("div");
       img.src = p.photo || (P[p.parent] || {}).photo || "/images/favicon.png"; img.alt = ""; img.width = img.height = 56;
@@ -75,6 +80,9 @@
     $("disclabel").textContent = label;
     $("disc").textContent = "−" + rupee(discount);
     $("total").textContent = rupee(total);
+    ship = !lines.length ? 0 : hasGlass ? SHIP.glass : $("state").value === "Kerala" ? SHIP.kerala : SHIP.other;
+    $("ship").textContent = rupee(ship);
+    $("grand").textContent = rupee(total + ship);
     var next = TIERS.slice().reverse().filter(function (t) { return subtotal < t[0] && Math.round(t[0] * t[1] / 100) > discount; })[0];
     $("offer").hidden = !next || !lines.length;
     if (next) $("offer").textContent = "Add " + rupee(next[0] - subtotal) + " more to get " + next[1] + "% off.";
@@ -135,6 +143,8 @@
     if (!$("remember").checked) remember(); // unticking deletes the saved copy straight away
   });
 
+  $("state").addEventListener("change", function () { render(); });
+
   $("courier").addEventListener("change", function () {
     saveForm();
     render();
@@ -164,6 +174,8 @@
     var order = lines.join("\n") +
       discountText +
       "\nItems total: " + rupee(total) +
+      "\nShipping: " + rupee(ship) +
+      "\nTotal to pay: " + rupee(total + ship) +
       "\nPreferred courier: " + $("courier").value +
       "\n\nName: " + value("name") +
       "\nPhone: " + phoneOf(value("phone")) +
