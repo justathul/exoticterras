@@ -1177,8 +1177,8 @@ const CATS = [
 // accessories keep their product type but are listed in their own category
 const catOf=p=>p.acc&&p.cat!=="terra"?"isoacc":p.cat;
 // the three groups inside Terrariums & Accessories; anything not listed here counts as a terrarium
-const TSUBS=[["terr","Terrariums"],["tank","Terrarium Tanks"],["mini","Miniatures"],["wood","Driftwood"]];
-const TSUB_OF={btank:"tank",hut:"tank",buddha:"mini",wood:"wood"};
+const TSUBS=[["tank","Bowls & Tanks"],["terr","Terrariums"],["mini","Miniatures"],["wood","Driftwood"]];
+const TSUB_OF={btank:"tank",hut:"tank",geo:"tank",bowl:"tank",buddha:"mini",wood:"wood"};
 const subOf=p=>TSUB_OF[p.id]||(p.acc?"mini":"terr");
 let tsub=null;
 
@@ -1408,7 +1408,7 @@ function stockLabel(p){return isEnq(p)&&p.cat==="terra"&&!p.acc?'<span class="st
 function renderGrid(){
   renderTCards();
   let list=PRODUCTS.filter(p=>!p.variantOf&&(!cat||catOf(p)===cat)&&(cat!=="terra"||!tsub||subOf(p)===tsub)&&(!query||(p.name+" "+p.sci+" "+p.desc).toLowerCase().includes(query))&&(!fEasy||p.care==="Easy")&&(!fStock||p.stock!=="out")&&(!fSaved||saved.has(p.id))&&(!fRare||p.rare)&&(!fCheap||(!isEnq(p)&&p.price<100)));
-  if(sort==="feat") list=[...list].sort((a,b)=>((b.id==="btank")-(a.id==="btank"))||((!!b.isNew)-(!!a.isNew)));
+  if(sort==="feat") list=[...list].sort((a,b)=>((subOf(b)==="tank")-(subOf(a)==="tank"))||((b.id==="btank")-(a.id==="btank"))||((!!b.isNew)-(!!a.isNew)));
   if(sort==="lo") list=[...list].sort((a,b)=>(isEnq(a)-isEnq(b))||a.price-b.price);
   if(sort==="hi") list=[...list].sort((a,b)=>(isEnq(a)-isEnq(b))||b.price-a.price);
   if(sort==="easy") list=[...list].sort((a,b)=>(careRank[a.care]??0)-(careRank[b.care]??0));
@@ -1435,7 +1435,7 @@ function cardHTML(p,i){return `<article class="card" style="--i:${i}">${favBtn(p
       </div>
     </div>
   </article>`;}
-function renderTCards(){const t=document.getElementById("tcards");if(t)t.innerHTML=PRODUCTS.filter(p=>p.cat==="terra").sort((a,b)=>((b.id==="btank")-(a.id==="btank"))||((!!b.isNew)-(!!a.isNew))).map(cardHTML).join("");}
+function renderTCards(){const t=document.getElementById("tcards");if(t)t.innerHTML=PRODUCTS.filter(p=>p.cat==="terra").sort((a,b)=>((subOf(b)==="tank")-(subOf(a)==="tank"))||((b.id==="btank")-(a.id==="btank"))||((!!b.isNew)-(!!a.isNew))).map(cardHTML).join("");}
 
 function addToCart(id){const mn=byId(id).min||1;cart[id]=Math.max((cart[id]||0)+1,mn);save();renderCart();flyToCart();toast(`Added ${byId(id).name}`);}
 document.getElementById("tcards").addEventListener("click",e=>{
