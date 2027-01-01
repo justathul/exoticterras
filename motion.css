@@ -1,0 +1,15 @@
+/* Page transitions, reveal on scroll, press effect and add-to-cart feedback.
+   All of it is off for visitors who ask for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
+  ::view-transition-group(pimg) { animation-duration: .38s; animation-timing-function: cubic-bezier(.2,.7,.2,1); }
+  #mainimg { view-transition-name: pimg; }
+
+  .mo-wait { opacity: 0; translate: 0 18px; }
+  .mo-in { opacity: 1; translate: none; transition: opacity .45s ease, translate .45s cubic-bezier(.2,.7,.2,1); }
+  .rcard { transition: scale .15s ease, border-color .2s; }
+  .rcard:active, .catnav a:active { scale: .97; }
+
+  .mo-fly { position: fixed; z-index: 9999; pointer-events: none; object-fit: cover; border-radius: 16px; box-shadow: 0 12px 30px rgba(0,0,0,.45); }
+}
