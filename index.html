@@ -882,7 +882,8 @@ footer .fcols a:hover{color:var(--ink);text-decoration:underline}
 .tsubs button[aria-pressed="true"]{background:var(--gold);color:#1B1200}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap">
-<script defer src="/analytics.js"></script></head>
+<script defer src="/analytics.js"></script><style id="m-fix">@media (max-width:600px){html .toast{width:max-content;max-width:calc(100vw - 32px);text-align:center}.hero .ctas{flex-wrap:wrap}.hero .ctas .btn.primary{flex:1 0 100%}.hero .ctas .btn.ghost{min-height:44px}.fchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.fchip{flex:none;white-space:nowrap;min-height:40px}}@media (max-width:420px){.logo{gap:6px!important}.logo img{width:38px!important;height:38px!important}.wm1,.wm2{font-size:1.12rem!important}header nav{gap:14px}}@media (max-width:340px){.wm1,.wm2{font-size:1rem!important}.logo img{width:32px!important;height:32px!important}}.crumbs{align-items:center}</style>
+</head>
 <body>
 <div class="notice"><b>1-day delivery across Kerala</b> · Fast delivery all over India · Live arrival guaranteed on isopods</div>
 <header>
@@ -1170,9 +1171,9 @@ const SHOP = "ExoticTerras";
 
 // photo: the round picture shown for each category. Put new pictures in /images/categories/ and change the path.
 const CATS = [
-  {id:"terra", name:"Terrarium Tanks", photo:"/images/categories/terrariums.jpg", icon:{t:"jar",c:"#4FA85A"}},
-  {id:"terraacc", name:"Terrarium Accessories", photo:"/images/buddha.jpg", icon:{t:"jar",c:"#4FA85A"}},
+  {id:"terra", name:"Terrariums", photo:"/images/categories/terrariums.jpg", icon:{t:"jar",c:"#4FA85A"}},
   {id:"iso", name:"Isopods", photo:"/images/categories/isopods.jpg", icon:{t:"iso",b:"#E07B2A",s:"#9E4C12",pat:"none"}},
+  {id:"terraacc", name:"Terrarium Accessories", photo:"/images/buddha.jpg", icon:{t:"jar",c:"#4FA85A"}},
   {id:"plant", name:"Terrarium Plants", photo:"/images/categories/plants.jpg", icon:{t:"plant",c:"#3F7A3A",v:"#F2C4C4"}},
   {id:"spring", name:"Springtails", photo:"/images/categories/springtails-white.webp", icon:{t:"spring",c:"#FFFFFF"}},
   {id:"isoacc", name:"Isopod Accessories", photo:"/images/bat-feeder.jpg", icon:{t:"box",c:"#E07B2A"}}
