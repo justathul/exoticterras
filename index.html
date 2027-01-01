@@ -1172,8 +1172,8 @@ const SHOP = "ExoticTerras";
 const CATS = [
   {id:"terra", name:"Terrariums & Accessories", photo:"/images/categories/terrariums.jpg", icon:{t:"jar",c:"#4FA85A"}},
   {id:"iso", name:"Isopods", photo:"/images/categories/isopods.jpg", icon:{t:"iso",b:"#E07B2A",s:"#9E4C12",pat:"none"}},
-  {id:"spring", name:"Springtails", photo:"/images/categories/springtails-white.webp", icon:{t:"spring",c:"#FFFFFF"}},
   {id:"plant", name:"Terrarium Plants", photo:"/images/categories/plants.jpg", icon:{t:"plant",c:"#3F7A3A",v:"#F2C4C4"}},
+  {id:"spring", name:"Springtails", photo:"/images/categories/springtails-white.webp", icon:{t:"spring",c:"#FFFFFF"}},
   {id:"isoacc", name:"Isopod Accessories", photo:"/images/bat-feeder.jpg", icon:{t:"box",c:"#E07B2A"}},
   {id:"pack", name:"Starter packs", photo:"/images/bpack.jpg", icon:{t:"box",c:"#E07B2A"}}
 ];
@@ -1411,10 +1411,12 @@ function renderSubs(){
   box.innerHTML=[["","All"],...TSUBS].map(([id,n])=>`<button type="button" data-sub="${id}" aria-pressed="${(tsub||"")===id}">${n}</button>`).join("");
 }
 function stockLabel(p){return isEnq(p)&&p.cat==="terra"&&!p.acc?'<span class="st">Made to order</span>':p.stock==="out"?'<span class="st out">Sold out</span>':p.stock==="low"?'<span class="st low">Only a few left</span>':'<span class="st">In stock</span>';}
+// best sellers first: terrarium tanks, then isopods, then plants, then the rest
+const rankOf=p=>subOf(p)==="tank"?0:catOf(p)==="iso"?1:catOf(p)==="plant"?2:3;
 function renderGrid(){
   renderTCards();
   let list=PRODUCTS.filter(p=>!p.variantOf&&(!cat||catOf(p)===cat)&&(cat!=="terra"||!tsub||subOf(p)===tsub)&&(!query||(p.name+" "+p.sci+" "+p.desc).toLowerCase().includes(query))&&(!fEasy||p.care==="Easy")&&(!fStock||p.stock!=="out")&&(!fSaved||saved.has(p.id))&&(!fRare||p.rare)&&(!fCheap||(!isEnq(p)&&p.price<100)));
-  if(sort==="feat") list=[...list].sort((a,b)=>((subOf(b)==="tank")-(subOf(a)==="tank"))||((b.id==="btank")-(a.id==="btank"))||((!!b.isNew)-(!!a.isNew)));
+  if(sort==="feat") list=[...list].sort((a,b)=>(rankOf(a)-rankOf(b))||((b.id==="btank")-(a.id==="btank"))||((!!b.isNew)-(!!a.isNew)));
   if(sort==="lo") list=[...list].sort((a,b)=>(isEnq(a)-isEnq(b))||a.price-b.price);
   if(sort==="hi") list=[...list].sort((a,b)=>(isEnq(a)-isEnq(b))||b.price-a.price);
   if(sort==="easy") list=[...list].sort((a,b)=>(careRank[a.care]??0)-(careRank[b.care]??0));
