@@ -882,7 +882,8 @@ footer .fcols a:hover{color:var(--ink);text-decoration:underline}
 .tsubs button[aria-pressed="true"]{background:var(--gold);color:#1B1200}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap">
-<script defer src="/analytics.js"></script><style id="m-fix">@media (max-width:600px){html .toast{width:max-content;max-width:calc(100vw - 32px);text-align:center}.hero .ctas .btn.primary,.hero .ctas .btn.ghost{flex:1;min-height:46px;font-size:.92rem}.fchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.fchip{flex:none;white-space:nowrap;min-height:40px}}@media (max-width:420px){.logo{gap:6px!important}.logo img{width:38px!important;height:38px!important}.wm1,.wm2{font-size:1.12rem!important}header nav{gap:14px}}@media (max-width:340px){.wm1,.wm2{font-size:1rem!important}.logo img{width:32px!important;height:32px!important}}.crumbs{align-items:center}</style>
+<script defer src="/analytics.js"></script><style>.catrow a.cat{display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}</style>
+<style id="m-fix">@media (max-width:600px){html .toast{width:max-content;max-width:calc(100vw - 32px);text-align:center}.hero .ctas .btn.primary,.hero .ctas .btn.ghost{flex:1;min-height:46px;font-size:.92rem}.fchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.fchip{flex:none;white-space:nowrap;min-height:40px}}@media (max-width:420px){.logo{gap:6px!important}.logo img{width:38px!important;height:38px!important}.wm1,.wm2{font-size:1.12rem!important}header nav{gap:14px}}@media (max-width:340px){.wm1,.wm2{font-size:1rem!important}.logo img{width:32px!important;height:32px!important}}.crumbs{align-items:center}</style>
 </head>
 <body>
 <div class="notice"><b>1-day delivery across Kerala</b> · Fast delivery all over India · Live arrival guaranteed on isopods</div>
@@ -1389,14 +1390,8 @@ const careRank={Easy:0,Moderate:1,Expert:2};
 
 /* ===== categories ===== */
 const catrow=document.getElementById("catrow");
-catrow.innerHTML=CATS.map(c=>`<button class="cat" data-c="${c.id}" aria-pressed="false"><span class="ic">${art(c.icon)}<img src="${c.photo}" alt="" loading="lazy"></span><b>${c.name}</b><span>${((n)=>n+(n===1?" item":" items"))(PRODUCTS.filter(p=>catOf(p)===c.id&&!p.variantOf).length)}</span></button>`).join("");
-catrow.addEventListener("click",e=>{
-  const b=e.target.closest(".cat"); if(!b) return;
-  cat = cat===b.dataset.c ? null : b.dataset.c;
-  catrow.querySelectorAll(".cat").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===cat));
-  renderGrid();
-  document.getElementById("shop").scrollIntoView();
-});
+const CAT_URL={terra:"/terrariums/",iso:"/isopods/",terraacc:"/terrarium-accessories/",plant:"/plants/",spring:"/springtails/",isoacc:"/isopod-accessories/"};
+catrow.innerHTML=CATS.map(c=>`<a class="cat" href="${CAT_URL[c.id]}"><span class="ic">${art(c.icon)}<img src="${c.photo}" alt="" loading="lazy"></span><b>${c.name}</b><span>${((n)=>n+(n===1?" item":" items"))(PRODUCTS.filter(p=>catOf(p)===c.id&&!p.variantOf).length)}</span></a>`).join("");
 document.getElementById("q").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();renderGrid();});
 document.getElementById("sort").addEventListener("change",e=>{sort=e.target.value;renderGrid();});
 
