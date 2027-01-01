@@ -870,7 +870,7 @@ footer .fcols a:hover{color:var(--ink);text-decoration:underline}
 @media (max-width:600px){footer .fcols{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}footer .fcols a{min-height:44px;font-size:.88rem}}
 
 /* ===== seven categories ===== */
-.cats .catrow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;overflow:visible}
+.cats .catrow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;overflow:visible}
 .cats .catrow .cat{width:auto;min-width:0;justify-content:flex-start}
 .cats .catrow .cat .ic{width:min(100%,118px);height:auto;aspect-ratio:1/1}
 .cats .catrow .cat b{white-space:normal;line-height:1.25}
@@ -1170,7 +1170,8 @@ const SHOP = "ExoticTerras";
 
 // photo: the round picture shown for each category. Put new pictures in /images/categories/ and change the path.
 const CATS = [
-  {id:"terra", name:"Terrariums & Accessories", photo:"/images/categories/terrariums.jpg", icon:{t:"jar",c:"#4FA85A"}},
+  {id:"terra", name:"Terrarium Tanks", photo:"/images/categories/terrariums.jpg", icon:{t:"jar",c:"#4FA85A"}},
+  {id:"terraacc", name:"Terrarium Accessories", photo:"/images/buddha.jpg", icon:{t:"jar",c:"#4FA85A"}},
   {id:"iso", name:"Isopods", photo:"/images/categories/isopods.jpg", icon:{t:"iso",b:"#E07B2A",s:"#9E4C12",pat:"none"}},
   {id:"plant", name:"Terrarium Plants", photo:"/images/categories/plants.jpg", icon:{t:"plant",c:"#3F7A3A",v:"#F2C4C4"}},
   {id:"spring", name:"Springtails", photo:"/images/categories/springtails-white.webp", icon:{t:"spring",c:"#FFFFFF"}},
@@ -1178,11 +1179,11 @@ const CATS = [
   {id:"pack", name:"Starter packs", photo:"/images/bpack.jpg", icon:{t:"box",c:"#E07B2A"}}
 ];
 // accessories keep their product type but are listed in their own category
-const catOf=p=>p.acc&&p.cat!=="terra"?"isoacc":p.cat;
-// the three groups inside Terrariums & Accessories; anything not listed here counts as a terrarium
-const TSUBS=[["tank","Bowls & Tanks"],["terr","Terrariums"],["mini","Miniatures"],["wood","Driftwood"]];
-const TSUB_OF={btank:"tank",hut:"tank",ghouse:"tank",geo:"tank",bowl:"tank",ncjar:"tank",buddha:"mini",wood:"wood"};
-const subOf=p=>TSUB_OF[p.id]||(p.acc?"mini":"terr");
+const catOf=p=>p.acc?(p.cat==="terra"?"terraacc":"isoacc"):p.cat;
+// the groups inside Terrarium Tanks; anything not listed here counts as a terrarium
+const TSUBS=[["tank","Bowls & Tanks"],["terr","Terrariums"]];
+const TSUB_OF={btank:"tank",hut:"tank",ghouse:"tank",geo:"tank",bowl:"tank",ncjar:"tank"};
+const subOf=p=>TSUB_OF[p.id]||"terr";
 let tsub=null;
 
 // care: Easy | Moderate | Expert. art.t = iso drawing {b body, s outline, p pattern colour, pat cow|stripe|dots|duck|none}
