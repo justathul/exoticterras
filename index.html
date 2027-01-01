@@ -812,6 +812,8 @@ a,button,input,select,summary{touch-action:manipulation}
 .drawer{overflow-y:auto;overscroll-behavior:contain}
 .drawer .dh{position:sticky;top:0;z-index:2;background:var(--surface);flex:none}
 .drawer .lines{flex:1 0 auto;overflow:visible}.drawer .df{flex:none}
+/* total and checkout button stay on screen however long the cart is */
+.drawer .dgo{position:sticky;bottom:0;z-index:2;flex:none;background:var(--surface);border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px))}.drawer .dgo .tot{margin-bottom:10px;font-size:1.1rem}.drawer .dgo .wa{margin:0}
 .ln .qty button{width:40px;height:40px}.ln .rm{min-height:40px;margin-top:0;padding:0 0 0 12px}
 body:has(#mmenu:not([hidden])) :is(.fab,.cartbar){display:none}
 /* comfortable tap targets */
@@ -1151,11 +1153,10 @@ footer .fcols a:hover{color:var(--ink);text-decoration:underline}
     <div class="lines" id="lines"></div>
     <div class="df">
       <div data-pinslot></div>
-      <div class="tot"><span>Subtotal</span><span id="sub">₹0</span></div>
       <p class="note"><b>5% off ₹1,000+, 10% off ₹2,000+, 15% off ₹5,000+</b>, applied at checkout. By ordering you agree to our <a href="#legal">responsible keeping terms</a>, including never releasing animals into the wild.</p>
-      <a class="wa" id="wa" href="/checkout/">Proceed to checkout</a>
       <div id="upiBox"></div>
     </div>
+    <div class="dgo"><div class="tot"><span>Subtotal</span><span id="sub">₹0</span></div><a class="wa" id="wa" href="/checkout/">Proceed to checkout</a></div>
   </aside>
 </div>
 
