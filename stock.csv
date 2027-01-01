@@ -13,12 +13,12 @@ mor,Murina Orange,60,Limited stock,piece
 tw,Temperate white springtails,299,Limited stock,culture
 tsp,Terrarium White Springtails,349,Stock,culture
 mini,Mini terrarium,,Limited stock,piece
-ncjar,NatureCraft Clear Glass Terrarium Jar,329,Stock,piece
-bowl,Bowl Terrarium – Glass with Lid,299,Stock,piece
-geo,Geometric Glass Tank,1899,Stock,piece
+ncjar,NatureCraft Clear Glass Terrarium Jar,329,Limited stock,piece
+bowl,Bowl Terrarium – Glass with Lid,299,Limited stock,piece
+geo,Geometric Glass Tank,1899,Limited stock,piece
 hut,Hut Glass Tank,1399,Stock,piece
-btank,Black Frame Glass Terrarium Tank,1699,Stock,piece
-tjar,Custom closed terrarium,,Stock,piece
+btank,Black Frame Glass Terrarium Tank,1699,Limited stock,piece
+tjar,Custom closed terrarium,,Limited stock,piece
 bpack,Beginner isopod pack,599,Limited stock,pack
 buddha,Terrarium Buddha Miniature,120,Stock,piece
 fit,Fittonia,89,Stock,small pot
@@ -42,3 +42,4 @@ cfig,Creeping Fig,79,Stock,pack
 bmb,Bumble Plant,59,Stock,small pot
 sela,Selaginella,110,Stock,pack
 wood,Natural Driftwood,,Stock,piece
+ghouse,Glass House Terrarium Enclosure,2499,Limited stock,piece
