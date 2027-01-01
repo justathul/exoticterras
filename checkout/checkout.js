@@ -7,7 +7,7 @@
   var TIERS = [[5000, 15], [2000, 10], [1000, 5]];
   // shipping: one charge per order; any glass container makes it the glass rate everywhere
   var SHIP = { kerala: 85, other: 120, glass: 200 };
-  var GLASS = ["bowl", "ncjar", "hut", "btank", "geo", "mini"];
+  var GLASS = ["bowl", "ncjar", "hut", "btank", "geo", "mini", "ghouse"];
   var P = {}, lines = [], total = 0, ship = 0, discountText = "", hasGlass = false;
   var $ = function (id) { return document.getElementById(id); };
   var form = $("co");
